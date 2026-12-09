@@ -6,6 +6,10 @@ import qualified Data.Text as T
 int :: Integer -> Expr
 int = Lit . LInt 
 
+bool :: Bool -> Expr
+bool = Lit . LBool
+
+
 add, sub, mul, div, exp, mod :: Expr -> Expr -> Expr
 add = BinOp Add
 sub = BinOp Sub
@@ -23,3 +27,12 @@ the function passed with 1 produces a new function that only takes 1 argument. -
 
 tv :: T.Text -> Type
 tv = TVar . TV
+
+isMismatch, isInfiniteType, isUnboundVariable :: Either TypeError a -> Bool
+isMismatch (Left Mismatch {}) = True
+isMismatch _ = False
+isInfiniteType (Left Mismatch {}) = True
+isInfiniteType _ = False
+isUnboundVariable (Left Mismatch {}) = True
+isUnboundVariable _ = False
+

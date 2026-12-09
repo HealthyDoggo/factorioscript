@@ -7,10 +7,15 @@ import Subst
 spec :: Spec
 spec = do
     describe "apply" $ do
-        undefined
+        it "a" $
+            pending
     describe "ftv" $ do
-        undefined
+        it "x" $
+            pending
     describe "occursCheck" $ do
-        undefined
-    describe "compose" $ do
-        undefined
+        it "x" $
+            pending
+    describe "compose" $
+        it "x" $
+            pending
+        
