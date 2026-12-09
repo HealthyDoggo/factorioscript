@@ -20,15 +20,16 @@ default-extensions:
   - OverloadedStrings
 
 dependencies:
-- base >= 4.7 && < 5
+- base >= 4.10 && < 5
 - text >= 2.0 && < 2.2
+- containers 
+- mtl
 ghc-options:
 - -Wall
 - -Wcompat
 - -Widentities
 - -Wincomplete-record-updates
 - -Wincomplete-uni-patterns
-- -Wmissing-export-lists
 - -Wmissing-home-modules
 - -Wpartial-fields
 - -Wredundant-constraints
@@ -55,5 +56,8 @@ tests:
     - -threaded
     - -rtsopts
     - -with-rtsopts=-N
+    build-tools:
+      - hspec-discover:hspec-discover
     dependencies:
     - factorioscript
+    - hspec
