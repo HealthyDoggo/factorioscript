@@ -109,22 +109,26 @@ infer e x = case x of
         let (argTL, argTR, resT) = binopType op
         (sl, tl) <- infer e l
         (sr, tr) <- infer (apply sl e) r
+        let applySubst = apply (sr `compose` sl)
         tv <- fresh -- create fresh variable to represent expression as a whole
-        s' <- unify (tl `TArr` (tr `TArr` tv)) (argTL `TArr` (argTR `TArr` resT)) -- unify l -> r -> ? with op type
+        s' <- unify (applySubst (tl `TArr` (tr `TArr` tv))) (applySubst (argTL `TArr` (argTR `TArr` resT))) -- unify l -> r -> ? with op type
         return (s' `compose` sr `compose` sl, apply s' tv) -- essentially returns error or resT
 
     UnOp op arg             -> do
         let (argT, resT) = unopType op  -- let as plain value
         (sa, ta) <- infer e arg         -- arrow as monadic action
         s' <- unify ta argT -- unify known and needed arg types to produce substitution
+        -- no need for applySubst here as sa comes out of the call that produces ta
         return (s' `compose` sa, resT)
 
     If cond tr fl           -> do
         (sc, tc) <- infer e cond
         (st, tt) <- infer (apply sc e) tr
         (sf, tf) <- infer (apply (st `compose` sc) e) fl -- all substitutions applied to env.
-        sc' <- unify tc TBool -- type of condition should be bool.
-        s' <- unify tt tf -- return types of each branch should be the same.
+        let applySubst = apply (sf `compose` st `compose` sc) -- substitutions need to be applied in unification for InferSpec repeated var
+        sc' <- unify (applySubst tc) TBool -- type of condition should be bool.
+        let applySubst' = apply (sc' `compose` sf `compose` st `compose` sc) -- applySubst is used for a consistent pattern
+        s' <- unify (applySubst' tt) (applySubst' tf) -- return types of each branch should be the same.
         return (s' `compose` sc' `compose` sf `compose` st `compose` sc, apply s' tt)
 
     Let binding body    -> do
