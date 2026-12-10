@@ -1,4 +1,4 @@
-module Types where
+module Typing.Types where
 
 import AST -- imported for TypeAnns
 import qualified Data.Text as T -- imported for text manipulation in prettyPrint

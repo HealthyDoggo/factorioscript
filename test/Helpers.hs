@@ -1,6 +1,6 @@
 module Helpers where
 import AST
-import Types
+import Typing.Types
 import qualified Data.Text as T
 
 int :: Integer -> Expr

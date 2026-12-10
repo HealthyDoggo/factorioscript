@@ -1,8 +1,8 @@
-module InferSpec where
+module Typing.InferSpec where
 
 import Test.Hspec
-import Infer
-import Types
+import Typing.Infer
+import Typing.Types
 import AST
 import Helpers
 

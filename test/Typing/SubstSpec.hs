@@ -1,7 +1,7 @@
-module SubstSpec where
+module Typing.SubstSpec where
 
 import Test.Hspec
-import Subst
+import Typing.Subst
 
 
 spec :: Spec

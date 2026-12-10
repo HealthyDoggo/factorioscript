@@ -1,7 +1,7 @@
-module TypesSpec where
+module Typing.TypesSpec where
 
 import Test.Hspec
-import Types
+import Typing.Types
 import Helpers (tv)
 
 

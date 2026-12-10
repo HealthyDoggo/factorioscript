@@ -1,7 +1,7 @@
-module Infer where
+module Typing.Infer where
 
-import Types
-import Subst
+import Typing.Types
+import Typing.Subst
 import AST
 import Control.Monad.State
 import Control.Monad.Except

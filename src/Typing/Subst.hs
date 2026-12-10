@@ -1,5 +1,5 @@
-module Subst where
-import Types 
+module Typing.Subst where
+import Typing.Types 
 import qualified Data.Map as Map
 import qualified Data.Set as Set
 

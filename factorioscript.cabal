@@ -23,9 +23,9 @@ source-repository head
 library
   exposed-modules:
       AST
-      Infer
-      Subst
-      Types
+      Typing.Infer
+      Typing.Subst
+      Typing.Types
   other-modules:
       Paths_factorioscript
   autogen-modules:
@@ -66,9 +66,9 @@ test-suite factorioscript-test
   main-is: Spec.hs
   other-modules:
       Helpers
-      InferSpec
-      SubstSpec
-      TypesSpec
+      Typing.InferSpec
+      Typing.SubstSpec
+      Typing.TypesSpec
       Paths_factorioscript
   autogen-modules:
       Paths_factorioscript
