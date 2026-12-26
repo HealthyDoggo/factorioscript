@@ -7,6 +7,7 @@ data BuildState = BuildState
     { nextId :: Int
     , instrs :: [Instr] -- instructions emitted so far, newest first
     }
+
 type Build = State BuildState
 
 
