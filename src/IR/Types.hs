@@ -33,8 +33,8 @@ data Instr
     = Eval          Name IExpr -- name := one combinator's expression
     | FeedbackRef   Name
     | Update        Name [Operand]
-    | IInput        Name
-    | IOutput       Name
+    | IInput        Port Name
+    | IOutput       Port Name
     deriving (Eq, Show)
 
 type IR = [Instr] 
