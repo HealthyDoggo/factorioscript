@@ -23,6 +23,9 @@ source-repository head
 library
   exposed-modules:
       AST
+      IR.Analysis
+      IR.Builder
+      IR.Types
       Typing.Infer
       Typing.Subst
       Typing.Types
