@@ -31,7 +31,7 @@ data IExpr -- exactly one combinator's worth of operations
 
 data Instr
     = Eval          Name IExpr -- name := one combinator's expression
-    | FeedbackRef   Name
+    | FeedbackRef   Name Name -- name of input, name of delayed output
     | Update        Name [Operand]
     | IInput        Port Name
     | IOutput       Port Name
