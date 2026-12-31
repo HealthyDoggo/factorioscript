@@ -25,6 +25,7 @@ library
       AST
       IR.Analysis
       IR.Builder
+      IR.Pretty
       IR.Types
       Typing.Infer
       Typing.Subst
