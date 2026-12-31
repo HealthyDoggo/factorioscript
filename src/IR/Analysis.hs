@@ -25,6 +25,6 @@ evalOpds (EDecide _ o1 o2 (OutOperand o3))  = [o1, o2, o3]
 evalOpds (EConst _)                         = []
 
 
--- wellFormed :: IR -> [IRError]
+-- wellFormed :: InstrStream -> [IRError]
 -- TODO: implement after IRError is implemented.
 

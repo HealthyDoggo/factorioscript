@@ -37,7 +37,7 @@ data Instr
     | IOutput       Port Name
     deriving (Eq, Show)
 
-type IR = [Instr] 
+type InstrStream = [Instr] 
 
 allocatable :: [Signal] -- list of all factorio signals that can be allocated. for now, just Signal-A through Z and Signal-0 through 9.
 allocatable = map (Signal . ("Signal-" <>)) (letters <> digits) -- Signal-A, Signal-Z, Signal-9, etc.

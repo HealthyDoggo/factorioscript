@@ -1,5 +1,5 @@
 module IR.Builder where
-import IR.Types (Name, Instr, ArithOp, CmpOp, IR)
+import IR.Types (Name, Instr, ArithOp, CmpOp, InstrStream)
 import Control.Monad.State (State)
 
 
@@ -11,7 +11,7 @@ data BuildState = BuildState
 type Build = State BuildState
 
 
-runBuild :: Build a -> (a, IR)
+runBuild :: Build a -> (a, InstrStream)
 runBuild = error "TODO: runBuild"
 
 freshName :: Build Name

@@ -4,11 +4,11 @@ import IR.Types
 
 import Data.Text (Text)    
 import qualified Data.Text as T (show)
--- IR Pretty Printer
+-- InstrStream Pretty Printer
 
-prettyIR :: IR -> Text
-prettyIR []     = ""
-prettyIR (i:is) = (prettyInstr i) <> "\n" <> (prettyIR is)
+prettyInstrStream :: InstrStream -> Text
+prettyInstrStream []     = ""
+prettyInstrStream (i:is) = (prettyInstr i) <> "\n" <> (prettyInstrStream is)
 
 prettyInstr :: Instr -> Text
 prettyInstr (Eval (Name n) e)                   = n <> " <- " <> prettyIExpr e
