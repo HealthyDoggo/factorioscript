@@ -29,7 +29,7 @@ evalOpds (EConst _)                         = []
 
 
 -- wellFormed :: IR -> [IRError]
-
+-- TODO: implement after IRError is implemented.
 
 -- IR Pretty Printer
 
