@@ -2,6 +2,8 @@ module IR.Types where
 
 import Data.Text (Text)
 import qualified Data.Text as T
+import Data.Map.Strict (Map)
+import Data.Set (Set)
 
 newtype Name = Name Text deriving (Eq, Ord, Show)
 
@@ -39,8 +41,34 @@ data Instr
 
 type InstrStream = [Instr] 
 
+
 allocatable :: [Signal] -- list of all factorio signals that can be allocated. for now, just Signal-A through Z and Signal-0 through 9.
 allocatable = map (Signal . ("Signal-" <>)) (letters <> digits) -- Signal-A, Signal-Z, Signal-9, etc.
     where
         letters = map T.singleton ['A' .. 'Z'] -- A to Z as Text
         digits  = map (T.pack . show) [0 :: Int .. 9] -- explicit type to avoid default warning
+
+----------------------------------------
+-- Typing for IR's graph form
+----------------------------------------
+
+type IR = Map Name OpNode
+
+data EdgeType
+    = Acyclic
+    | Recursive -- we provide this data with each edge so DAGs are maintained even with cyclical recursive patterns.
+    deriving (Eq, Ord, Show)
+
+data Edge = Edge
+    { edgeTarget    :: Name
+    , edgeType      :: EdgeType
+    } deriving (Eq, Ord, Show)
+
+data OpNode = OpNode
+    { nodeInstr :: Instr
+    , nodeDefs  :: Set Name
+    , nodeUses  :: Set Name
+    , nodeOut   :: [Edge]
+    } deriving (Eq, Show)
+
+
