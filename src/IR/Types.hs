@@ -26,7 +26,7 @@ data Operand = OVar Name | OLit Lit deriving (Eq, Show)
 data DOut = OutOne | OutOperand Operand deriving (Eq, Show)
 
 data IExpr -- exactly one combinator's worth of operations
-    = EConst Int
+    = EConst Int -- constant; can be combinator or value in menu, not yet differentiated here
     | EArith ArithOp Operand Operand -- arithmetic: a arith b
     | EDecide CmpOp Operand Operand DOut -- decider: if a cmp b then output
     deriving (Eq, Show)
@@ -34,12 +34,12 @@ data IExpr -- exactly one combinator's worth of operations
 data Instr
     = Eval          Name IExpr -- name := one combinator's expression
     | FeedbackRef   Name Name -- name of input, name of delayed output
-    | Update        Name [Operand]
-    | IInput        Port Name
-    | IOutput       Port Name
+    | Update        Name [Operand] -- sum by wire merging, not combinators; seperate as 0 tick cost.
+    | IInput        Port Name -- incoming wires
+    | IOutput       Port Name -- outgoing wires
     deriving (Eq, Show)
 
-type InstrStream = [Instr] 
+type InstrStream = [Instr] -- easier to build initially than map form.
 
 
 allocatable :: [Signal] -- list of all factorio signals that can be allocated. for now, just Signal-A through Z and Signal-0 through 9.
@@ -52,7 +52,7 @@ allocatable = map (Signal . ("Signal-" <>)) (letters <> digits) -- Signal-A, Sig
 -- Typing for IR's graph form
 ----------------------------------------
 
-type IR = Map Name OpNode
+type IR = Map Name OpNode -- each value as a node in a graph
 
 data EdgeType
     = Acyclic
@@ -60,15 +60,15 @@ data EdgeType
     deriving (Eq, Ord, Show)
 
 data Edge = Edge
-    { edgeTarget    :: Name
+    { edgeTarget    :: Name -- no need to store soure as that is where it is accessed from.
     , edgeType      :: EdgeType
     } deriving (Eq, Ord, Show)
 
 data OpNode = OpNode
-    { nodeInstr :: Instr
-    , nodeDefs  :: Set Name
-    , nodeUses  :: Set Name
-    , nodeOut   :: [Edge]
+    { nodeInstr :: Instr -- what instruction is performed to calculate this node.
+    , nodeDefs  :: Set Name -- avoids recalculation
+    , nodeUses  :: Set Name -- same as above
+    , nodeOut   :: [Edge] -- edgeTargets will be equal to things that use what this defines
     } deriving (Eq, Show)
 
 
