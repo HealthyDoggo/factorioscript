@@ -4,6 +4,7 @@ import IR.Types
 
 import Data.Text (Text)    
 import qualified Data.Text as T (show)
+import Data.Map.Strict (toAscList)
 -- InstrStream Pretty Printer
 
 prettyInstrStream :: InstrStream -> Text
@@ -15,7 +16,7 @@ prettyInstr (Eval (Name n) e)                   = n <> " <- " <> prettyIExpr e
 prettyInstr (FeedbackRef (Name i) (Name n))     = n <> " <- FeedbackRef " <> i
 prettyInstr (Update (Name n) os)                = n <> " <- " <> prettyOpds os
 prettyInstr (IInput p (Name n))                 = n <> " <- Input, " <> prettyPort p
-prettyInstr (IOutput p (Name n))                = n <> " -> Output, " <> prettyPort p
+prettyInstr (IOutput p (Name n) _)              = n <> " -> Output, " <> prettyPort p
 
 prettyPort :: Port -> Text
 prettyPort (Port (Signal s) (Nothing))   = s <> " (unlabeled)"
@@ -52,3 +53,11 @@ prettyCmpOp Less     = " < "
 prettyCmpOp Greater  = " > "
 prettyCmpOp LessEq   = " <= "
 prettyCmpOp GreaterEq = " >= "
+
+--------------------------------
+-- Pretty printer for graph form
+--------------------------------
+
+prettyIR :: IR -> Text
+prettyIR m = T.show $ toAscList m
+-- TODO: make this cleaner and show an actual graph.

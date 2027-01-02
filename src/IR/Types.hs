@@ -36,7 +36,7 @@ data Instr
     | FeedbackRef   Name Name -- name of input, name of delayed output
     | Update        Name [Operand] -- sum by wire merging, not combinators; seperate as 0 tick cost.
     | IInput        Port Name -- incoming wires
-    | IOutput       Port Name -- outgoing wires
+    | IOutput       Port Name Name -- outgoing wires; the second name is arbitrary for grpah formation
     deriving (Eq, Show)
 
 type InstrStream = [Instr] -- easier to build initially than map form.
@@ -53,6 +53,8 @@ allocatable = map (Signal . ("Signal-" <>)) (letters <> digits) -- Signal-A, Sig
 ----------------------------------------
 
 type IR = Map Name OpNode -- each value as a node in a graph
+{- Worth noting here that we don't use the builtin Data.Graph in order to have more choice in the data associated
+with edges and nodes, as well as faster lookup of nodes by variable name. -}
 
 data EdgeType
     = Acyclic
