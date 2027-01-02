@@ -60,4 +60,4 @@ prettyCmpOp GreaterEq = " >= "
 
 prettyIR :: IR -> Text
 prettyIR m = T.show $ toAscList m
--- TODO: make this cleaner and show an actual graph.
+-- TODO: make this cleaner and show an actual graph. (#37)
